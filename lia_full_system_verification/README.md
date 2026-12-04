@@ -1,4 +1,4 @@
-# Full System Verification — Person 3 (Lia Surguladze)
+# Full System Verification — Lia Surguladze
 
 COMPE 572 Project 7: Neural Network for Traffic Sign Color Detection.
 
@@ -42,7 +42,7 @@ Images: `results/test_sign_original_matlab_rtl.png` (original | MATLAB | RTL), `
 
 Note: the photo pixels were decoded with a browser JPEG decoder. MATLAB's `imread` may differ by ±1 on a few pixels. The RTL and MATLAB columns above were computed from the same decoded pixels.
 
-## Notes for synthesis (Person 4)
+## Notes for synthesis
 
 1. **The divide by 255 in `rgb_to_q14` can be removed.** `(rgb*16384+127)/255` equals `(rgb<<6) + ((rgb+2)>>2)` for all 256 inputs (checked exhaustively). This turns a divider into one adder per channel. A ready version is in `rtl_suggested/neural_network_nodiv.v`, and it also passes all 60,000 vectors. It is optional: the tool may also optimize a divide by a constant, but this version is guaranteed small and fast.
 2. All weights are constants, so synthesis turns the 12 multipliers into shift-and-add logic. This is smaller than general multipliers.
