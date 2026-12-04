@@ -1,5 +1,5 @@
 """
-COMPE 572 Project 7 - Full system verification (Person 3: Lia Surguladze)
+COMPE 572 Project 7 - Full system verification (Lia Surguladze)
 
 Two reference models of the 3-3-1 RGB network:
   float_model  - same math as matlab/test_new_image.m (double precision)
