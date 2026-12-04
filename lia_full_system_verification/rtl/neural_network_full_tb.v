@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-// COMPE 572 Project 7 - Full system verification testbench (Person 3)
+// COMPE 572 Project 7 - Full system verification testbench (Lia Surguladze)
 //
 // Reads test vectors from vectors.hex. Each line:  RR GG BB SSSS C
 //   RR GG BB = pixel, SSSS = expected Q2.14 score (bit-exact model), C = expected class
