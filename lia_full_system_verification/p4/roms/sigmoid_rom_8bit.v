@@ -1,0 +1,73 @@
+// Sigmoid ROM for the 8-bit network: 64 entries, output = round(sigmoid(z) * 64)
+// address a -> z = (a - 32) * 0.25
+module sigmoid_rom_8bit (input wire [5:0] addr, output reg [7:0] sigmoid_out);
+    always @(*) begin
+        case (addr)
+            6'd0: sigmoid_out = 8'd0;
+            6'd1: sigmoid_out = 8'd0;
+            6'd2: sigmoid_out = 8'd0;
+            6'd3: sigmoid_out = 8'd0;
+            6'd4: sigmoid_out = 8'd0;
+            6'd5: sigmoid_out = 8'd0;
+            6'd6: sigmoid_out = 8'd0;
+            6'd7: sigmoid_out = 8'd0;
+            6'd8: sigmoid_out = 8'd0;
+            6'd9: sigmoid_out = 8'd0;
+            6'd10: sigmoid_out = 8'd0;
+            6'd11: sigmoid_out = 8'd0;
+            6'd12: sigmoid_out = 8'd0;
+            6'd13: sigmoid_out = 8'd1;
+            6'd14: sigmoid_out = 8'd1;
+            6'd15: sigmoid_out = 8'd1;
+            6'd16: sigmoid_out = 8'd1;
+            6'd17: sigmoid_out = 8'd1;
+            6'd18: sigmoid_out = 8'd2;
+            6'd19: sigmoid_out = 8'd2;
+            6'd20: sigmoid_out = 8'd3;
+            6'd21: sigmoid_out = 8'd4;
+            6'd22: sigmoid_out = 8'd5;
+            6'd23: sigmoid_out = 8'd6;
+            6'd24: sigmoid_out = 8'd8;
+            6'd25: sigmoid_out = 8'd9;
+            6'd26: sigmoid_out = 8'd12;
+            6'd27: sigmoid_out = 8'd14;
+            6'd28: sigmoid_out = 8'd17;
+            6'd29: sigmoid_out = 8'd21;
+            6'd30: sigmoid_out = 8'd24;
+            6'd31: sigmoid_out = 8'd28;
+            6'd32: sigmoid_out = 8'd32;
+            6'd33: sigmoid_out = 8'd36;
+            6'd34: sigmoid_out = 8'd40;
+            6'd35: sigmoid_out = 8'd43;
+            6'd36: sigmoid_out = 8'd47;
+            6'd37: sigmoid_out = 8'd50;
+            6'd38: sigmoid_out = 8'd52;
+            6'd39: sigmoid_out = 8'd55;
+            6'd40: sigmoid_out = 8'd56;
+            6'd41: sigmoid_out = 8'd58;
+            6'd42: sigmoid_out = 8'd59;
+            6'd43: sigmoid_out = 8'd60;
+            6'd44: sigmoid_out = 8'd61;
+            6'd45: sigmoid_out = 8'd62;
+            6'd46: sigmoid_out = 8'd62;
+            6'd47: sigmoid_out = 8'd63;
+            6'd48: sigmoid_out = 8'd63;
+            6'd49: sigmoid_out = 8'd63;
+            6'd50: sigmoid_out = 8'd63;
+            6'd51: sigmoid_out = 8'd63;
+            6'd52: sigmoid_out = 8'd64;
+            6'd53: sigmoid_out = 8'd64;
+            6'd54: sigmoid_out = 8'd64;
+            6'd55: sigmoid_out = 8'd64;
+            6'd56: sigmoid_out = 8'd64;
+            6'd57: sigmoid_out = 8'd64;
+            6'd58: sigmoid_out = 8'd64;
+            6'd59: sigmoid_out = 8'd64;
+            6'd60: sigmoid_out = 8'd64;
+            6'd61: sigmoid_out = 8'd64;
+            6'd62: sigmoid_out = 8'd64;
+            6'd63: sigmoid_out = 8'd64;
+            default: sigmoid_out = 8'd0;
+        endcase
+    end
+endmodule
