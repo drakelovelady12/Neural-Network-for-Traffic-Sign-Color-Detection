@@ -11,10 +11,10 @@ Number format (B = total bits of every stored number):
   class         : y >= 2^(FO-1)   (0.5)
 
 B = 16 with A = 8 is exactly the current RTL (neuron.v, sigmoid_rom.v, neural_network.v).
-Default ROM address bits A: 16 -> 8 (256 entries), 8 -> 6 (64 entries), 4 -> 4 (16 entries).
+Default ROM address bits A = 8 (256 entries) for 16, 8 and 4 bits, same as the team RTL.
 
 Usage:
-  python3 model_bits.py vectors B IN.png OUT.hex        # test vectors for the RTL testbench
+  python3 model_bits.py vectors B IN.png OUT.hex [A]    # test vectors for the RTL testbench (A = ROM address bits)
   python3 model_bits.py rom B OUT.v                     # sigmoid ROM table as Verilog
 """
 import os
@@ -24,7 +24,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "python"))
 from golden_model import W1, b1, W2, b2, float_model  # noqa: E402
 
-ROM_ADDR_BITS = {16: 8, 8: 6, 4: 4}
+ROM_ADDR_BITS = {16: 8, 8: 8, 4: 8}   # 256-entry ROM for every width, same as the team RTL
 
 
 class Fmt:
@@ -64,9 +64,9 @@ class Fmt:
                 f"ROM {2**self.A} entries (addr {self.A} bits), shift {self.SHIFT}, threshold {2**(self.FO-1)}")
 
 
-def write_vectors(B, img_path, out):
+def write_vectors(B, img_path, out, A=None):
     from PIL import Image
-    f = Fmt(B)
+    f = Fmt(B, A)
     p = np.asarray(Image.open(img_path).convert("RGB"), dtype=np.int64).reshape(-1, 3)
     y, c = f.run(p[:, 0], p[:, 1], p[:, 2])
     digits = (B + 3) // 4
@@ -92,6 +92,6 @@ def write_rom(B, out):
 
 if __name__ == "__main__":
     if sys.argv[1] == "vectors":
-        write_vectors(int(sys.argv[2]), sys.argv[3], sys.argv[4])
+        write_vectors(int(sys.argv[2]), sys.argv[3], sys.argv[4], int(sys.argv[5]) if len(sys.argv) > 5 else None)
     elif sys.argv[1] == "rom":
         write_rom(int(sys.argv[2]), sys.argv[3])
