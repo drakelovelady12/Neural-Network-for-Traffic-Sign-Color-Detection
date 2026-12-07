@@ -11,6 +11,7 @@
 #
 # SATURATION is 000, 050, 100, 150 or 200 (photos in p4/images).
 # The top module must be called neural_network with the same ports as before.
+# ROM_BITS = sigmoid ROM address bits (default 8, 256 entries, same as the team's RTL).
 # Needs python3 with numpy and pillow to make the test vectors.
 set -e
 BITS=$1; SAT=$2; shift 2
@@ -18,7 +19,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 RUN="$HERE/runs/${BITS}bit_sat${SAT}"
 mkdir -p "$RUN"
 RTL=(); for f in "$@"; do RTL+=("$(cd "$(dirname "$f")" && pwd)/$(basename "$f")"); done
-python3 "$HERE/python/model_bits.py" vectors "$BITS" "$HERE/images/test_sign_sat${SAT}.png" "$RUN/vectors.hex"
+python3 "$HERE/python/model_bits.py" vectors "$BITS" "$HERE/images/test_sign_sat${SAT}.png" "$RUN/vectors.hex" "${ROM_BITS:-8}"
 cd "$RUN"
 if [ "${SIM:-xcelium}" = "iverilog" ]; then
     iverilog -g2005 -P neural_network_p4_tb.W="$BITS" -o tb "$HERE/rtl/neural_network_p4_tb.v" "${RTL[@]}"
