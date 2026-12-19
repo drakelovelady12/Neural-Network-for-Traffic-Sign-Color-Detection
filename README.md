@@ -83,12 +83,14 @@ Maximum clock estimates are derived from setup slack at the 5 ns target, not ver
 
 **Design decision:** 8-bit is the preferred balance: about 3.6× smaller cell area and 3.7× lower estimated power than 16-bit, with only a 0.04 percentage-point reduction in agreement on the original photo.
 
-## My contributions and teamwork
+## Team Contributions
 
-- Integrated the team's pipelined neurons into the top-level RGB classifier, including fixed-point input conversion, trained constants, thresholding and valid-signal handling.
-- Integrated Drake's reduced-precision neurons into the 8-bit and 4-bit networks and verified neuron and network behavior.
-- Developed bit-exact Python verification and exercised the precision variants across multiple image saturation levels.
-- Took all three variants through physical implementation and verification, resolving routing and tie-cell issues and exporting netlists and SDF for team verification.
+| Team Member | Responsibilities |
+|---|---|
+| Drake Lovelady | MATLAB model, neural network training, and 16-bit, 8-bit, and 4-bit neuron RTL design. |
+| **Bryan Heraz** | Full neural network integration in Verilog, fixed-point RGB conversion, weight and bias integration, classification thresholds, and network-level verification. |
+| Nikoloz Chkeidze | Synthesis, place and route, DRC/LVS, and post-layout simulation. |
+| Lia Surguladze | Full-system verification, bit-exact reference models, and bit-width comparison. |
 
 ## Tools and skills
 
