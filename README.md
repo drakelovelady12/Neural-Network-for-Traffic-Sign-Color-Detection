@@ -93,7 +93,3 @@ Maximum clock estimates are derived from setup slack at the 5 ns target, not ver
 ## Tools and skills
 
 Verilog · MATLAB · Python · Fixed-point arithmetic · Neural network quantization · Cadence Xcelium · Genus · Innovus · Pegasus · Tcl · SDC · STA · DRC/LVS · Gate-level simulation
-
-## Evidence and scope
-
-Figures and results are drawn from the team's Project 3 and Project 4 presentations. Results have not been independently rerun for this README. This is a portfolio documentation package, not a complete runnable source release. No PDK files, technology libraries, rule decks, GDS databases or license files are included. Publish screenshots and source files only if permitted by the course, team and applicable technology license.
