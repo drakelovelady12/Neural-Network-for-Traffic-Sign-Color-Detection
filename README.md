@@ -1,4 +1,4 @@
-# Quantized Neural Network ASIC — RGB Color Classifier
+# Neural Network ASIC — Traffic Sign Color Detection
 
 A team-developed 3–3–1 feedforward neural network for streaming RGB pixel classification, implemented in Verilog and evaluated through a 45 nm CMOS ASIC design flow. The project progresses from a 16-bit fixed-point baseline to 8-bit and 4-bit implementations, comparing classification agreement, timing, area and power at **200 MHz**.
 
